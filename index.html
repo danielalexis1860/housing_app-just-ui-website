@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentNest Application</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="splash-screen">
+        <h1>Welcome to StudentNest</h1>
+        <button id="start">Get Started</button>
+    </div>
+
+    <div id="onboarding" style="display: none;">
+        <h2>Onboarding Steps</h2>
+        <p>Step 1: Discover your path...</p>
+        <p>Step 2: Keep track of your studies...</p>
+        <button id="continue">Continue to Authentication</button>
+    </div>
+
+    <div id="auth" style="display: none;">
+        <h2>Authentication</h2>
+        <form id="login-form">
+            <h3>Login</h3>
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        
+        <form id="register-form">
+            <h3>Register</h3>
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <div id="profile-setup" style="display: none;">
+        <h2>Profile Setup</h2>
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <button type="submit">Save Profile</button>
+        </form>
+    </div>
+
+    <div id="dashboard" style="display: none;">
+        <h2>Home Dashboard</h2>
+        <p>Welcome back, <span id="user-name"></span>!</p>
+        <button id="logout">Logout</button>
+    </div>
+</body>
+</html>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    #splash-screen, #onboarding, #auth, #profile-setup, #dashboard {
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+
+<script>
+    document.getElementById('start').onclick = function() {
+        document.getElementById('splash-screen').style.display = 'none';
+        document.getElementById('onboarding').style.display = 'block';
+    };
+
+    document.getElementById('continue').onclick = function() {
+        document.getElementById('onboarding').style.display = 'none';
+        document.getElementById('auth').style.display = 'block';
+    };
+
+    document.getElementById('login-form').onsubmit = function(event) {
+        event.preventDefault();
+        document.getElementById('auth').style.display = 'none';
+        document.getElementById('profile-setup').style.display = 'block';
+        // Logic for managing authenticated user
+    };
+
+    document.getElementById('register-form').onsubmit = function(event) {
+        event.preventDefault();
+        // Logic for user registration
+    };
+
+    document.getElementById('logout').onclick = function() {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('splash-screen').style.display = 'block';
+    };
+</script>
